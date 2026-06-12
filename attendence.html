@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Sheet</title>
+<link rel="stylesheet" href="attendence.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>CIMAGE CENTER OF DIGITAL TECHNOLOGY & ENTREPRENEURSHIP</h1>
+        <p>Patna, Bihar</p>
+        <h2>MONTHLY ATTENDANCE SHEET</h2>
+    </header>
+
+    <section class="details">
+        <div class="detail-box"><strong>Course:</strong> BCA</div>
+        <div class="detail-box"><strong>Batch:</strong> 4</div>
+        <div class="detail-box"><strong>Semester:</strong> 2nd</div>
+        <div class="detail-box"><strong>Session:</strong> 2025-28</div>
+    </section>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Adm No</th>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+
+                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+                    <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+                    <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th>
+                    <th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+                    <th>21</th><th>22</th><th>23</th><th>24</th><th>25</th>
+                    <th>26</th><th>27</th><th>28</th><th>29</th><th>30</th>
+                    <th>31</th>
+
+                    <th>P</th>
+                    <th>A</th>
+                    <th>%</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+const tbody = document.getElementById("studentTable");
+
+for(let i = 1; i <= 50; i++){
+
+    let admNo = "ADM" + String(i).padStart(3,"0");
+    let rollNo = 100 + i;
+
+    let row = `
+    <tr>
+        <td>${i}</td>
+        <td>${admNo}</td>
+        <td>${rollNo}</td>
+        <td class="name" contenteditable="true">Student ${i}</td>
+    `;
+
+    for(let d = 1; d <= 31; d++){
+        row += `
+        <td>
+            <select class="attendance">
+                <option value="">-</option>
+                <option value="P">P</option>
+                <option value="A">A</option>
+                <option value="L">L</option>
+            </select>
+        </td>`;
+    }
+
+    row += `
+        <td class="presentCount">0</td>
+        <td class="absentCount">0</td>
+        <td class="percentage">0%</td>
+    </tr>`;
+
+    tbody.innerHTML += row;
+}
+
+function calculateAttendance(row){
+
+    const selects = row.querySelectorAll(".attendance");
+
+    let present = 0;
+    let absent = 0;
+
+    selects.forEach(select => {
+        if(select.value === "P") present++;
+        if(select.value === "A") absent++;
+    });
+
+    let total = present + absent;
+
+    let percentage = total > 0
+        ? ((present / total) * 100).toFixed(2)
+        : 0;
+
+    row.querySelector(".presentCount").textContent = present;
+    row.querySelector(".absentCount").textContent = absent;
+    row.querySelector(".percentage").textContent = percentage + "%";
+}
+
+document.addEventListener("change", function(e){
+    if(e.target.classList.contains("attendance")){
+        calculateAttendance(e.target.closest("tr"));
+    }
+});
+</script>
+
+</body>
+</html>
